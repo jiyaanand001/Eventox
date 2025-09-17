@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Conference</title>
+  <style>
+    /* Hero Section */
+    .hero {
+      background: url("images/background.jpg") center/cover no-repeat;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero .overlay {
+      background: rgba(0, 0, 0, 0.6);
+      padding: 2rem;
+      border-radius: 10px;
+      color: white;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      color: #ffeb3b;
+      margin-bottom: 1rem;
+    }
+
+    .hero .date {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero .desc {
+      max-width: 600px;
+      margin: 0 auto 1.5rem;
+      font-size: 1rem;
+    }
+
+    .btn {
+      background: #ffeb3b;
+      color: #000;
+      padding: 0.8rem 1.5rem;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 5px;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #fdd835;
+    }
+
+    /* About Section */
+    .about {
+      background: #222;
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .about h2 {
+      color: #ffeb3b;
+      margin-bottom: 1rem;
+    }
+
+    .about p {
+      margin-bottom: 1.5rem;
+      color: #ccc;
+    }
+
+    /* Tickets Section */
+    .tickets {
+      background: #111;
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .tickets h2 {
+      color: #ffeb3b;
+      margin-bottom: 2rem;
+    }
+
+    .ticket-card {
+      background: #ffeb3b;
+      color: #000;
+      display: flex;
+      justify-content: space-between;
+      padding: 1.5rem;
+      margin: 0 auto 2rem;
+      max-width: 500px;
+      border-radius: 8px;
+    }
+
+    .ticket-card .type {
+      font-weight: bold;
+      font-size: 1.5rem;
+    }
+
+    .ticket-card .price {
+      font-size: 1.3rem;
+      font-weight: bold;
+    }
+
+    .ticket-card .fee {
+      font-size: 0.9rem;
+      color: #333;
+    }
+
+    /* Modal Background */
+    .ticket-modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.8);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    /* Modal Content */
+    .ticket-modal-content {
+      background: #fff;
+      color: #000;
+      padding: 30px;
+      border-radius: 10px;
+      width: 350px;
+      max-width: 90%;
+      text-align: left;
+    }
+
+    .ticket-modal-content h3 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #2a2a72;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #aaa;
+      border-radius: 6px;
+    }
+
+    .btn-confirm {
+      width: 100%;
+      padding: 12px;
+      background: #2a2a72;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-confirm:hover {
+      background: #1d1d50;
+    }
+
+    .btn-cancel {
+      margin-top: 10px;
+      width: 100%;
+      padding: 10px;
+      background: #aaa;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .btn-cancel:hover {
+      background: #888;
+    }
+  </style>
+</head>
+<body>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="overlay">
+      <h1>Business Conference</h1>
+      <p class="date">Wed, Mar 21 | Conference Venue</p>
+      <p class="desc">
+        I’m an event description. Click here to open up the Event Editor and change my text. 
+        I’m a great place for you to say a little more about your upcoming event.
+      </p>
+      <button class="btn" onclick="scrollToTickets()">Buy Tickets</button>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about">
+    <div class="content">
+      <h2>Time & Location</h2>
+      <p>Mar 21, 2035, 7:00 PM – 11:00 PM</p>
+      <p>Conference Venue, San Francisco</p>
+
+      <h2>About the event</h2>
+      <p>
+        I’m an event description. Click here to open up the Event Editor and change my text. 
+        Simply click me, Manage Event and start editing your event. 
+        I’m a great place for you to say a little more about your upcoming event.
+      </p>
+    </div>
+  </section>
+
+  <!-- Ticket Section -->
+  <section id="tickets" class="tickets">
+    <h2>Tickets</h2>
+    <div class="ticket-card">
+      <div>
+        <p class="type">GENERAL</p>
+      </div>
+      <div>
+        <p class="price">$20.00</p>
+        <p class="fee">+ $0.50 ticket service fee</p>
+      </div>
+    </div>
+    <button class="btn" onclick="openModal()">Select Tickets</button>
+  </section>
+
+  <!-- Modal -->
+  <div class="ticket-modal" id="ticketModal">
+    <div class="ticket-modal-content">
+      <h3>Book Your Ticket</h3>
+      <form id="ticketForm">
+        <div class="form-group">
+          <label for="ticketName">Full Name</label>
+          <input type="text" id="ticketName" name="ticketName" required>
+        </div>
+        <div class="form-group">
+          <label for="ticketContact">Contact Number</label>
+          <input type="tel" id="ticketContact" name="ticketContact" required>
+        </div>
+        <div class="form-group">
+          <label for="ticketEmail">Email</label>
+          <input type="email" id="ticketEmail" name="ticketEmail" required>
+        </div>
+        <button type="submit" class="btn-confirm">Confirm Ticket</button>
+        <button type="button" class="btn-cancel" onclick="closeModal()">Cancel</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Smooth scroll
+    function scrollToTickets() {
+      document.getElementById("tickets").scrollIntoView({ behavior: "smooth" });
+    }
+
+    // Modal functions
+    const modal = document.getElementById("ticketModal");
+    const form = document.getElementById("ticketForm");
+
+    function openModal() {
+      modal.style.display = "flex";
+    }
+
+    function closeModal() {
+      modal.style.display = "none";
+    }
+
+    // Form submit
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      alert("✅ Ticket Confirmed for " + document.getElementById("ticketName").value);
+      form.reset();
+      closeModal();
+    });
+  </script>
+</body>
+</html>
